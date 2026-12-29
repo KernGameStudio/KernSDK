@@ -73,6 +73,7 @@ pnpm test                # 运行 Rust SDK、预览器、调试插件与 CLI 端
 pnpm run build:demo      # 编译并打包官方全能力范例 dist/Demo-Kern.rpk
 pnpm run build:plugin    # 编译打包手机调试助手 dist/Kern-Debug-Assistant.abp（需 wasm32-wasip2）
 ```
+## Kern开发者交流QQ群:1103789912
 
 ## 许可
 
