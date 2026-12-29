@@ -1,0 +1,77 @@
+<!-- Embed: the view is one element of a page that has its own menu. The program
+     starts from the menu and returns to it. -->
+<template>
+  <div class="shell">
+    <div id="stage" class="surface" style="background-color:{{color}}" @swipe="swipe"></div>
+    <div class="surface" if="{{touch}}" @touchstart="down" @touchmove="move"
+      @touchend="up" @touchcancel="cancel" @swipe="swipe"></div>
+    <div class="surface menu" if="{{menu}}">
+      <image class="icon" src="/common/art/mark.png"></image>
+      <text class="title">{{title}}</text>
+      <text class="status" if="{{status}}">{{status}}</text>
+      <text class="start" @click="start">开始</text>
+      <text class="exit" @click="close">退出</text>
+    </div>
+  </div>
+</template>
+<script>
+/* global $app_require$ */
+import router from '@system.router'
+import {createStage} from '../../common/stage.js'
+import config from './config.js'
+
+const BACKGROUND='#2b2b2b'
+let stage=null
+
+export default {
+  private:{touch:!!config.touch,title:config.title,status:'',color:BACKGROUND,menu:true,locked:false},
+  onInit() {
+    stage=createStage({
+      config,background:BACKGROUND,
+      resolve:name=>$app_require$(name),
+      element:()=>this.$element('stage'),
+      color:css=>{this.color=css},
+      back:allowed=>{this.locked=!allowed},
+      ended:message=>{this.status=message;this.color=BACKGROUND;this.menu=true}
+    })
+  },
+  onShow() { stage.show() },
+  onHide() { stage.hide() },
+  onDestroy() { stage.destroy() },
+  onBackPress() { if(this.locked) stage.back();return this.locked },
+  start() { this.menu=false;stage.open() },
+  close() { router.back() },
+  down(e) { stage.touch('start',e) },
+  move(e) { stage.touch('move',e) },
+  up(e) { stage.touch('end',e) },
+  cancel(e) { stage.touch('cancel',e) },
+  // Listening takes the back swipe away from the system, so finish it here.
+  swipe(e) {
+    if(e.stopPropagation) e.stopPropagation()
+    if(e.preventDefault) e.preventDefault()
+    if(e.direction!=='right') return
+    if(this.locked) stage.back();else router.back()
+  }
+}
+</script>
+<style>
+/* The root fills the screen by itself. Only the shape query is reliable on
+   Vela, so sizes follow from flex and margins: a pill needs only
+   narrower buttons. Everyday text is 22px; 18px is the smallest, for
+   long passages only. */
+.surface {position:absolute; left:0px; top:0px; right:0px; bottom:0px;}
+.shell {background-color:#2b2b2b;}
+.menu {flex-direction:column; align-items:center; justify-content:center; background-color:#2b2b2b;}
+.icon {width:104px; height:104px;}
+text {text-align:center; color:#f4f1df; font-size:22px;}
+.title {margin-top:16px; margin-left:24px; margin-right:24px; font-size:32px; color:#e3db8a;}
+.status {margin-top:12px; margin-left:24px; margin-right:24px;}
+.start {margin-top:28px; width:220px; height:60px; border-radius:10px; font-size:26px; background-color:#e3db8a; color:#2b2b2b;}
+.exit {margin-top:12px; width:220px; height:56px; font-size:24px;}
+@media (shape: pill-shaped) {
+  .title {margin-left:12px; margin-right:12px;}
+  .status {margin-left:16px; margin-right:16px;}
+  .start {width:160px;}
+  .exit {width:160px;}
+}
+</style>

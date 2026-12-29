@@ -1,0 +1,43 @@
+<!-- Route: an ordinary page that pushes the page hosting the view
+     (pages/view, built from replace.ux). -->
+<template>
+  <div class="menu">
+    <image class="icon" src="/common/art/mark.png"></image>
+    <text class="title">{{title}}</text>
+    <text class="start" @click="start">开始</text>
+    <text class="exit" @click="close">退出</text>
+  </div>
+</template>
+<script>
+import router from '@system.router'
+import config from './config.js'
+
+export default {
+  private:{title:config.title,opening:false},
+  onShow() { this.opening=false },
+  // A second tap before the page is up would open it twice.
+  start() {
+    if(this.opening) return
+    this.opening=true
+    router.push({uri:'/pages/view'})
+  },
+  close() { router.back() }
+}
+</script>
+<style>
+/* The root fills the screen by itself. Only the shape query is reliable on
+   Vela, so sizes follow from flex and margins: a pill needs only
+   narrower buttons. Everyday text is 22px; 18px is the smallest, for
+   long passages only. */
+.menu {flex-direction:column; align-items:center; justify-content:center; background-color:#2b2b2b;}
+.icon {width:104px; height:104px;}
+text {text-align:center; color:#f4f1df; font-size:22px;}
+.title {margin-top:16px; margin-left:24px; margin-right:24px; font-size:32px; color:#e3db8a;}
+.start {margin-top:28px; width:220px; height:60px; border-radius:10px; font-size:26px; background-color:#e3db8a; color:#2b2b2b;}
+.exit {margin-top:12px; width:220px; height:56px; font-size:24px;}
+@media (shape: pill-shaped) {
+  .title {margin-left:12px; margin-right:12px;}
+  .start {width:160px;}
+  .exit {width:160px;}
+}
+</style>

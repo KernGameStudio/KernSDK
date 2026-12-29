@@ -1,0 +1,23 @@
+{
+  "id": "com.kern.debug",
+  "name": "Kern 调试助手",
+  "version": "0.1.0",
+  "author": "OrPudding, 蜃晞芒",
+  "description": "手机上看手环的性能、日志和节点，也让电脑上的 kern 命令连到手环。需要 AstroBox 2.2.7 和 Kern 调试内核",
+  "website": "https://github.com/KernGameStudio/KernSDK",
+  "entry": "kern_debug.wasm",
+  "icon": "icon.png",
+  "wasi_version": 3,
+  "api_level": 4,
+  "permissions": [
+    "device",
+    "canopusconnect.send",
+    "canopusconnect.listen",
+    "socket.tcp.listen",
+    "socket.lan",
+    "queue"
+  ],
+  "additional_files": [
+    "WIT-LICENSE.txt"
+  ]
+}

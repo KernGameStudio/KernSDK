@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="16 16 96 96">
+<title>Kern</title>
+
+<g>
+<path fill="#E3DB8A" d="M60 60L30 56 16 42 16 24 36 36 24 16 42 16 56 30Z"/>
+<path fill="#E3DB8A" d="M68 60L72 30 86 16 104 16 92 36 112 24 112 42 98 56Z"/>
+<path fill="#E3DB8A" d="M68 68L98 72 112 86 112 104 92 92 104 112 86 112 72 98Z"/>
+<path fill="#E3DB8A" d="M60 68L56 98 42 112 24 112 36 92 16 104 16 86 30 72Z"/>
+</g>
+
+</svg>

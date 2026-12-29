@@ -1,0 +1,30 @@
+<template>
+  <div class="page">
+    <image class="icon" src="/common/art/mark.png"></image>
+    <text class="title">Kern 测试</text>
+    <text class="soft">{{version}}</text>
+    <text class="name">OrPudding</text>
+    <text class="name">蜃晞芒</text>
+    <text class="soft engine">由 Kern 引擎驱动</text>
+    <text class="back" @click="leave">返回</text>
+  </div>
+</template>
+<script>
+import router from '@system.router'
+import config from '../../common/config.js'
+
+export default {
+  private:{version:config.version},
+  leave() {router.back()}
+}
+</script>
+<style>
+.page {flex-direction:column; align-items:center; justify-content:center; background-color:#2b2b2b;}
+.icon {width:72px; height:72px;}
+text {color:#f4f1df; font-size:26px;}
+.title {margin-top:4px; font-size:32px; color:#e3db8a;}
+.soft {margin-top:4px; font-size:22px; color:#b3af98;}
+.name {margin-top:8px;}
+.engine {margin-top:12px;}
+.back {margin-top:20px; width:188px; height:56px; text-align:center; border-radius:28px; background-color:#e3db8a; color:#2b2b2b;}
+</style>

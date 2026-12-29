@@ -1,0 +1,31 @@
+{
+  "format": "KNS2",
+  "version": 2,
+  "recordBytes": 24,
+  "components": {
+    "Transform2D": {
+      "flag": 0,
+      "fields": {
+        "x": {"offset": 6, "min": -32768, "max": 32767},
+        "y": {"offset": 8, "min": -32768, "max": 32767}
+      }
+    },
+    "Velocity": {
+      "flag": 1,
+      "fields": {
+        "dx": {"offset": 10, "min": -32768, "max": 32767},
+        "dy": {"offset": 12, "min": -32768, "max": 32767}
+      }
+    },
+    "Sprite2D": {
+      "flag": 2,
+      "fields": {
+        "sx": {"offset": 14, "min": 0, "max": 1023},
+        "sy": {"offset": 16, "min": 0, "max": 1023},
+        "w": {"offset": 18, "min": 1, "max": 1024},
+        "h": {"offset": 20, "min": 1, "max": 1024},
+        "layer": {"offset": 22, "min": -32768, "max": 32767}
+      }
+    }
+  }
+}

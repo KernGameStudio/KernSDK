@@ -1,0 +1,68 @@
+<!-- The benchmark. On a debug kernel the page afterwards has the kernel time
+     single GPU operations. -->
+<template>
+  <div class="shell">
+    <div id="stage" class="surface" style="background-color:{{color}}" @swipe="swipe"></div>
+    <div class="surface notice" if="{{status}}">
+      <text class="status">{{status}}</text>
+    </div>
+  </div>
+</template>
+<script>
+/* global $app_require$ */
+import router from '@system.router'
+import {createStage} from '../../common/stage.js'
+import config from '../../common/config.js'
+
+const BACKGROUND='#2b2b2b',GPU=7,GPU_TEST=10
+let stage=null,inspect=null,timer=0
+
+export default {
+  locked:false,
+  private:{status:'',color:BACKGROUND},
+  onInit() {
+    stage=createStage({
+      config:{package:config.package,aot:config.aots.bench},background:BACKGROUND,
+      resolve:name=>$app_require$(name),
+      element:()=>this.$element('stage'),
+      color:css=>{this.color=css},
+      back:allowed=>{this.locked=!allowed},
+      ended:message=>{this.leave();if(message) this.status=message;else router.back()},
+      ready:(program,runtime)=>{
+        // Every kernel scores apps. Only a debug kernel times its GPU.
+        if(!runtime.inspect) return
+        inspect=runtime.inspect
+        program.on('done',()=>{
+          clearTimeout(timer)
+          inspect(GPU_TEST,1)
+          const wait=()=>{
+            const {result,body}=inspect(GPU_TEST,0)
+            if(result<body.length) {timer=setTimeout(wait,200);return}
+            const [direct,faults,error]=inspect(GPU,1).body
+            program.invoke('tests',Uint32Array.from([...body,direct,faults,error]).buffer)
+          }
+          timer=setTimeout(wait,200)
+        })
+      }
+    })
+  },
+  leave() {clearTimeout(timer);inspect=null},
+  onShow() { stage.show();if(!this.status) stage.open() },
+  onHide() { stage.hide() },
+  onBackPress() { if(this.locked) stage.back();return this.locked },
+  onDestroy() { this.leave();stage.destroy() },
+  // Listening takes the back swipe away from the system, so finish it here.
+  swipe(e) {
+    if(e.stopPropagation) e.stopPropagation()
+    if(e.preventDefault) e.preventDefault()
+    if(e.direction!=='right') return
+    if(this.locked) stage.back();else router.back()
+  }
+}
+</script>
+<style>
+.shell {background-color:#2b2b2b;}
+.surface {position:absolute; left:0px; top:0px; right:0px; bottom:0px;}
+.notice {flex-direction:column; align-items:center; justify-content:center; background-color:#2b2b2b;}
+.status {margin-left:20px; margin-right:20px; text-align:center; color:#f4f1df; font-size:22px;}
+</style>

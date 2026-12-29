@@ -1,0 +1,70 @@
+<!-- The entry: an ordinary QuickApp list. Each row opens a page that hosts a
+     Kern program; the back swipe works everywhere. -->
+<template>
+  <div class="page">
+    <list class="list">
+      <list-item type="head" class="head">
+        <image class="icon" src="/common/art/mark.png"></image>
+        <text class="title">Kern 测试</text>
+        <text class="engine">{{engine}}</text>
+      </list-item>
+      <list-item type="row" class="row" for="{{rows}}" @click="open($item.page)">
+        <div class="card">
+          <text class="name">{{$item.name}}</text>
+          <text class="about">{{$item.about}}</text>
+        </div>
+      </list-item>
+      <list-item type="foot" class="foot"></list-item>
+    </list>
+  </div>
+</template>
+<script>
+/* global $app_require$ */
+import router from '@system.router'
+import {connect,connectionMessage} from '../../common/kern.js'
+
+export default {
+  private:{engine:'',opening:false,rows:[
+    {page:'bench',name:'性能测试',about:'跑分和帧率'},
+    {page:'world',name:'3D 场景',about:'拖动转动视角'},
+    {page:'physics',name:'物理场景',about:'倾斜晃动拖动'},
+    {page:'sensors',name:'传感器',about:'加速度和触摸'},
+    {page:'tree',name:'界面树',about:'整组拖动隐藏'},
+    {page:'duo',name:'双视图',about:'两块画面联动'},
+    {page:'about',name:'关于',about:'版本和作者'}
+  ]},
+  onShow() {
+    this.opening=false
+    const runtime=connect(name=>$app_require$(name))
+    this.engine=runtime.status!=='READY'?connectionMessage(runtime):runtime.debug?'调试内核':'标准内核'
+  },
+  // A second tap before the page is up would open it twice.
+  open(page) {
+    if(this.opening) return
+    this.opening=true
+    router.push({uri:'/pages/'+page})
+  }
+}
+</script>
+<style>
+.page {flex-direction:column; align-items:stretch; background-color:#2b2b2b;}
+.list {flex-grow:1; flex-direction:column;}
+/* A list item without a height is not shown, and its margins do not narrow it. */
+.head {flex-direction:column; align-items:center; height:190px;}
+.icon {margin-top:28px; width:72px; height:72px;}
+text {color:#f4f1df; font-size:22px;}
+.title {margin-top:4px; font-size:32px; color:#e3db8a;}
+.engine {margin-top:4px; margin-bottom:16px; color:#b3af98;}
+.row {height:106px; padding-left:20px; padding-right:20px; padding-bottom:10px;}
+.card {flex-grow:1; flex-direction:column; justify-content:center; padding-left:20px; border-radius:16px; background-color:#42413a;}
+.name {font-size:26px;}
+.about {margin-top:4px; color:#b3af98;}
+.foot {height:24px;}
+@media (shape: pill-shaped) {
+  .icon {margin-top:40px;}
+  .head {height:202px;}
+  .row {padding-left:10px; padding-right:10px;}
+  .card {padding-left:16px;}
+  .foot {height:72px;}
+}
+</style>

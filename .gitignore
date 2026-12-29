@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+target/
+tools/debug/plugin/target/
+sdk/rust/target/
+sdk/rust/Cargo.lock
+examples/chord/target/
+kern-rpk-*/
+.DS_Store
+*.log
+sign/

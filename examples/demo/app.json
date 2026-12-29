@@ -1,0 +1,25 @@
+{
+  "id": "com.kern.demo",
+  "title": "Kern 测试",
+  "version": "0.1.0",
+  "versionCode": 10,
+  "pages": {
+    "index": "pages/home.ux",
+    "bench": "pages/bench.ux",
+    "world": {"aot": "world"},
+    "physics": {"aot": "physics"},
+    "sensors": {"aot": "sensors"},
+    "tree": {"aot": "tree"},
+    "duo": "pages/duo.ux",
+    "about": "pages/about.ux"
+  },
+  "aot": {
+    "bench": "../../build/demo/bench.thumb.aot",
+    "world": "../../build/demo/world.thumb.aot",
+    "physics": "../../build/demo/physics.thumb.aot",
+    "sensors": "../../build/demo/sensors.thumb.aot",
+    "tree": "../../build/demo/tree.thumb.aot",
+    "duo": "../../build/demo/duo.thumb.aot"
+  },
+  "output": "../../dist/Demo-Kern.rpk"
+}

@@ -1,0 +1,81 @@
+<!-- Two views of one program inside an ordinary page. Tap a tank to fill it;
+     the program reports each level, and 平衡 calls the program. -->
+<template>
+  <div class="page">
+    <text class="status">{{status}}</text>
+    <div class="tanks">
+      <div id="first" class="tank" style="background-color:{{firstColor}}"></div>
+      <div id="second" class="tank" style="background-color:{{secondColor}}"></div>
+    </div>
+    <text class="button" @click="balance">平衡水位</text>
+    <text class="leave" @click="leave">返回</text>
+  </div>
+</template>
+<script>
+/* global $app_require$ */
+import router from '@system.router'
+import {connect,connectionMessage,loadMessage} from '../../common/kern.js'
+import config from '../../common/config.js'
+
+const TANKS=['first','second'],BACKGROUND='#42413a'
+let program=null,views=[],levels=[20,20]
+
+export default {
+  private:{status:'点水箱加水',firstColor:BACKGROUND,secondColor:BACKGROUND},
+  onShow() {
+    if(program) views.forEach(view=>view.show())
+    else this.open()
+  },
+  onHide() { views.forEach(view=>view.hide()) },
+  onDestroy() {
+    if(program) program.close()
+    program=null
+    views=[]
+    levels=[20,20]
+  },
+  open() {
+    const runtime=connect(name=>$app_require$(name))
+    if(runtime.status!=='READY') { this.status=connectionMessage(runtime);return }
+    try { program=runtime.load(config.package,config.aots.duo) }
+    catch(error) { this.status=loadMessage(error);return }
+    program.on('level',data=>{
+      const [view,level]=new Int32Array(data)
+      this.show(levels.map((old,i)=>views[i].id===view?level:old))
+    })
+    views=TANKS.map(tank=>program.view(this.$element(tank),{
+      background:BACKGROUND,
+      color:css=>{this[tank+'Color']=css},
+      state:state=>{ if(state<0) this.status='视图不可用 '+state }
+    }))
+  },
+  show(next) {
+    levels=next
+    this.status=levels.map(level=>level+'%').join(' · ')
+  },
+  leave() { router.back() },
+  balance() {
+    if(!program) return
+    try {
+      const [level]=new Int32Array(program.invoke('balance'))
+      this.show([level,level])
+    } catch(error) { this.status='调用失败 '+error.code }
+  }
+}
+</script>
+<style>
+.page {flex-direction:column; align-items:stretch; background-color:#2b2b2b;}
+.status {margin-top:28px; margin-left:24px; margin-right:24px; text-align:center; color:#e3db8a; font-size:22px;}
+.tanks {margin-top:16px; margin-left:20px; margin-right:20px; flex-grow:1;}
+.tank {flex-grow:1; margin-left:5px; margin-right:5px;}
+.button {margin-top:14px; margin-left:58px; margin-right:58px; height:60px; border-radius:10px;
+  text-align:center; font-size:26px; color:#2b2b2b; background-color:#e3db8a;}
+.leave {margin-top:10px; margin-bottom:24px; margin-left:98px; margin-right:98px; height:50px; border-radius:10px;
+  text-align:center; font-size:26px; color:#e3db8a; background-color:#42413a;}
+@media (shape: pill-shaped) {
+  .status {margin-top:56px;}
+  .tanks {flex-direction:column; margin-left:16px; margin-right:16px;}
+  .tank {margin-left:0px; margin-right:0px; margin-bottom:10px;}
+  .button {margin-top:4px; margin-left:26px; margin-right:26px;}
+  .leave {margin-top:8px; margin-bottom:44px; margin-left:50px; margin-right:50px;}
+}
+</style>

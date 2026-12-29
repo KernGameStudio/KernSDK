@@ -1,0 +1,42 @@
+{
+  "name": "kern-sdk",
+  "version": "0.1.0",
+  "description": "SDK, CLI, preview host, and debug toolkit for building Kern applications on Xiaomi Smart Bands",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KernGameStudio/KernSDK.git"
+  },
+  "bin": {
+    "kern": "tools/cli.mjs"
+  },
+  "files": [
+    "assets",
+    "docs",
+    "examples",
+    "licenses",
+    "prebuilt",
+    "scripts",
+    "sdk",
+    "tools",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY.md"
+  ],
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "build:demo": "node examples/demo/build.mjs --device",
+    "build:plugin": "node tools/debug/plugin/package.mjs",
+    "setup:wamr": "node scripts/setup-wamr.mjs"
+  },
+  "dependencies": {
+    "@aiot-toolkit/jsc": "1.0.10",
+    "@napi-rs/canvas": "1.2.1",
+    "adm-zip": "0.5.18",
+    "aiot-toolkit": "2.0.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
