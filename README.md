@@ -64,7 +64,7 @@ pnpm kern build               # 编译 .thumb.aot 并打包 dist/mygame.rpk
 | `tools/` | `kern` CLI、RPK/AOT 打包器、桌面预览器、场景编译工具、真机调试与 AstroBox 调试助手源码 |
 | `prebuilt/render.wasm` | 预编译跨平台桌面预览光栅器（由闭源 Kern 引擎定期同步，确保像素与真机一致） |
 | `examples/demo/` | **Kern 测试**完整官方范例（跑分、3D 场景、2D 物理、传感器、界面树、双视图） |
-| `docs/` | [开发指南](docs/engine.md) · [场景框架](docs/framework.md) · [场景框架 0.2](docs/framework-0.2.md) · [真机调试](docs/debug.md) · [线协议规范](docs/protocol.md) |
+| `docs/` | [开发指南](docs/engine.md) · [双指触控](docs/two-finger-touch.md) · [场景框架](docs/framework.md) · [场景框架 0.2](docs/framework-0.2.md) · [真机调试](docs/debug.md) · [线协议规范](docs/protocol.md) |
 
 ## 常用脚本
 

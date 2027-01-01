@@ -23,7 +23,7 @@
 
 程序默认最多用 64 KB 内存，其中 8 KB 是栈。不够时写 `"memory": 256, "stack": 16`，单位 KB，`memory` 是 64 的倍数。引擎不设上限，但手环的堆是所有应用共用的，要多少写多少。
 
-`touch` 默认 `false`，触摸由引擎直接接收，延迟低。`true` 改由页面转发，只有一根手指。要用双指，保持 `false`，在程序里调用 `view.set_fingers(2)`（C 是 `KERN_VIEW_FINGERS`）：第一根手指按在视图上以后，第二根的事件也会送来，`finger` 是 1。
+`touch` 默认 `false`，触摸由引擎直接接收，延迟低。上例的 `"touch": true` 改由页面转发，只能收到单指事件。要用双指，删掉这个字段或设为 `false`，然后在视图打开时调用 `view.set_fingers(2)?`（C 用 `kern_view_set(view, KERN_VIEW_FINGERS, 2)`）。完整示例和预览脚本见[双指触控使用指南](two-finger-touch.md)。
 
 没有写 `icon` 时用 Kern 的标志。模板的颜色可以换成应用自己的：
 
