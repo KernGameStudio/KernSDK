@@ -10,6 +10,9 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 process.chdir(root)
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, {stdio: 'inherit', ...opts})
 
+// 0. JS bridge unit tests
+run(process.execPath, ['scripts/test-js.mjs'])
+
 // 1. Rust SDK unit tests + example guest suite
 run('cargo', ['test', '--manifest-path', 'sdk/rust/Cargo.toml'])
 run(process.execPath, ['sdk/rust/tests/examples.mjs'])

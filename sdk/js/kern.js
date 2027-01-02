@@ -295,7 +295,12 @@ function createView(hub, program, views, element, options) {
   function measured(rect) {
     if (done || id) return
     const x = Math.round(rect.left), y = Math.round(rect.top)
-    const w = Math.round(rect.width), h = Math.round(rect.height)
+    const rw = Math.round(rect.width), rh = Math.round(rect.height)
+    // On Redmi Watch 6 (3.100.031), designWidth: "device-width" reports the
+    // 432x514 full-screen view as 436x519 while LVGL keeps its (2, 2) origin
+    // and physical 432x514 size.
+    const rw6Scaled = rw > 432 && rh > 514 && rw <= 448 && rh <= 530
+    const w = rw6Scaled ? 432 : rw, h = rw6Scaled ? 514 : rh
     if (!(w > 0 && h > 0)) { finish(-22); return }
     const rc = hub.api.view(program, x, y, w, h, (options.touch ? 1 : 0) | (options.side ? 2 : 0), background)
     if (rc === BUSY) { later(() => measured(rect)); return }
